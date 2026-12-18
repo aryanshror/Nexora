@@ -71,12 +71,12 @@ const {restore,minimize,toggleWindow}=require('./window-controls.cjs')(()=>win)
 function createTray(){
  const icon=nativeImage.createFromPath(path.join(__dirname,'ui','logo.png')).resize({width:32,height:32})
  tray=new Tray(icon)
- tray.setToolTip('Optimized Rocky Local Assistant')
+ tray.setToolTip('Nexora')
  tray.setContextMenu(Menu.buildFromTemplate([
-  {label:'Restore Rocky',click:restore},
-  {label:'Minimize Rocky',click:minimize},
+  {label:'Restore Nexora',click:restore},
+  {label:'Minimize Nexora',click:minimize},
   {type:'separator'},
-  {label:'Quit Rocky',click:()=>app.quit()}
+  {label:'Quit Nexora',click:()=>app.quit()}
  ]))
  tray.on('double-click',restore)
 }
@@ -114,7 +114,7 @@ function bind(){
   normalBounds=win.getBounds();win.setSize(550,710);return true
  },
  exportText:async text=>{
-  const result=await dialog.showSaveDialog(win,{defaultPath:'Optimized Rocky notes.md',filters:[{name:'Markdown',extensions:['md']}]})
+  const result=await dialog.showSaveDialog(win,{defaultPath:'Nexora notes.md',filters:[{name:'Markdown',extensions:['md']}]})
   if(!result.canceled)await fs.promises.writeFile(result.filePath,text)
  }}
  for(const [name,fn] of Object.entries(handlers))ipcMain.handle(name,(ev,...args)=>{
@@ -288,9 +288,9 @@ app.whenReady().then(async()=>{
   }
   put('chat:test',{id:'test',title:'test'})
   if(get('chat:test').title!=='test')throw Error('Storage failed')
-  console.log('ROCKY SMOKE PASS')
+  console.log('NEXORA SMOKE PASS')
   app.quit()
  }
-}).catch(e=>{console.error(e);if(!test)dialog.showErrorBox('Optimized Rocky Local Assistant',e.message);app.exit(1)})
+}).catch(e=>{console.error(e);if(!test)dialog.showErrorBox('Nexora',e.message);app.exit(1)})
 app.on('window-all-closed',()=>{active?.abort();db?.close();app.quit()})
 app.on('will-quit',()=>{globalShortcut.unregisterAll();tray?.destroy();tray=null})

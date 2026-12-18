@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10111d">
+<meta name="description" content="Nexora is a Windows AI workspace for learning, coding and conversations.">
+<title>Nexora — Learn, create, understand</title>
+<link rel="icon" href="assets/nexora.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/nexora.png" alt="" width="36" height="36"><span>Nexora</span></a>
+  <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#setup">Quick start</a><a href="#shortcuts">Shortcuts</a><a class="github" href="https://github.com/aryanshror/Nexora">GitHub ↗</a></nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">WINDOWS DESKTOP APP · V1.3.0</p>
+      <h1>Learn, create,<br><span>understand.</span></h1>
+      <p>One workspace for AI conversations, screen questions, local transcription and the documents that matter to you.</p>
+      <div class="buttons"><a class="primary" href="https://github.com/aryanshror/Nexora/releases/latest">Download for Windows <span>↓</span></a><a class="secondary" href="#setup">Get started</a></div>
+      <p class="fine">Windows x64 · Portable · Bring your own API key</p>
+    </div>
+    <div class="visual" aria-label="Illustration of the Nexora workspace">
+      <div class="window">
+        <div class="windowbar"><img src="assets/nexora.png" alt="" width="26" height="26"> <strong>Nexora</strong><span></span><i>—</i><i>□</i><i>×</i></div>
+        <div class="windowbody">
+          <aside><div class="mini-brand">Nexora</div><div class="mini-active">＋ New chat</div><div>▤ Documents</div><div>◉ Transcription</div><div>⚙ Settings</div><div class="mini-label">RECENT CHATS</div><div>Networking notes</div></aside>
+          <article><div class="sample-top">Technical Learning <span>Gemini</span></div><div class="sample-chat"><div class="sample-q">Explain the difference between TCP and UDP.</div><div class="sample-a"><strong>TCP vs UDP</strong><p><b>TCP</b> provides reliable, ordered delivery with connection management.</p><p><b>UDP</b> sends datagrams without guaranteeing delivery or order.</p><p>Choose TCP when reliability matters and UDP when low overhead matters.</p></div></div><div class="sample-input">Ask Nexora anything… <span>↑</span></div></article>
+        </div>
+      </div>
+      <p class="caption">Illustrative workspace preview</p>
+    </div>
+  </section>
+  <section id="features" class="section">
+    <div class="heading"><p class="eyebrow">MAKE IT YOURS</p><h2>Everything you need to work through a question.</h2></div>
+    <div class="features">
+      <article><span class="feature-icon">✦</span><h3>AI conversation</h3><p>Choose your provider and model. Study a concept, debug code or rehearse a presentation.</p></article>
+      <article><span class="feature-icon">▣</span><h3>Screen questions</h3><p>Capture a window or screen, review the image and send it to a vision-capable model.</p></article>
+      <article><span class="feature-icon">◉</span><h3>Local transcription</h3><p>Whisper turns audio into text locally. Review it before sending it to an AI provider.</p></article>
+      <article><span class="feature-icon">▤</span><h3>Document context</h3><p>Attach supported PDFs, DOCX, text, code and images for more relevant conversations.</p></article>
+      <article><span class="feature-icon">↗</span><h3>Provider choice</h3><p>Load available models, add your own key and keep your preferences on this device.</p></article>
+      <article><span class="feature-icon">▱</span><h3>Window controls</h3><p>Minimize normally, restore from your taskbar or tray, or use the global shortcut.</p></article>
+    </div>
+  </section>
+  <section id="setup" class="section setup">
+    <div class="heading"><p class="eyebrow">QUICK START</p><h2>From download to first answer.</h2><p>No Node.js, npm or Git required for the portable release.</p></div>
+    <ol class="steps">
+      <li><h3>Download the portable build</h3><p>Open <a href="https://github.com/aryanshror/Nexora/releases/latest">Releases</a> and download <strong>Nexora-v1.3.0-Portable.exe</strong>. The build is unsigned; verify the source and checksum before running.</p></li>
+      <li><h3>Connect an AI provider</h3><p>Open Settings, choose a provider and enter your own API key. For Gemini, use <a href="https://aistudio.google.com/apikey">Google AI Studio</a>.</p></li>
+      <li><h3>Choose a model</h3><p>Click Load models, select an available model and save. Choose a model with vision support for screen analysis. Provider fees and quotas apply.</p></li>
+      <li><h3>Start using Nexora</h3><p>Ask a question, attach a document or review a screenshot before analyzing it. For audio, select a Whisper model and obtain consent before recording.</p></li>
+    </ol>
+  </section>
+  <section id="shortcuts" class="section">
+    <div class="heading"><p class="eyebrow">KEYBOARD CONTROLS</p><h2>Stay in your workflow.</h2></div>
+    <div class="shortcuts"><div><span>Capture display</span><span class="keys"><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd></span></div><div><span>Minimize / restore</span><span class="keys"><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd></span></div><div><span>New chat</span><span class="keys"><kbd>Ctrl</kbd> + <kbd>N</kbd></span></div><div><span>Tray menu</span><span>Right-click Nexora icon</span></div></div>
+    <p class="fine">Minimizing disables automatic replies. Stop listening separately. Capture and screen-sharing visibility are not altered.</p>
+  </section>
+  <section class="final">
+    <h2>Ready to explore?</h2>
+    <p>Use Nexora for learning, creative work and conversations where AI assistance is allowed.</p>
+    <a class="primary" href="https://github.com/aryanshror/Nexora/releases/latest">Get Nexora <span>↓</span></a>
+    <a class="text-link" href="https://github.com/aryanshror/Nexora#readme">Read the full documentation ↗</a>
+  </section>
+</main>
+<footer><a class="brand" href="#top"><img src="assets/nexora.png" alt="" width="28" height="28">Nexora</a><p>Original development by Optimized Rocky. Rebranded as Nexora.</p><a href="https://github.com/aryanshror/Nexora">Source on GitHub</a></footer>
+</body></html>

@@ -169,7 +169,7 @@ export function initSession({$,api,notice,error,send,config,isBusy,addImage}){
  $('audioPrefs').onclick=()=>{$('help').close();if(live)notice('Stop listening before changing the model.');else $('voice').click()}
  api.shortcuts().then(({capture,toggle})=>{
   if(!capture)$('shotHelp').textContent='Shortcut unavailable. Use Screenshot or close the other app using this shortcut and restart.'
-  if(!toggle)$('toggleHelp').textContent='Shortcut unavailable. Use the minimize button, taskbar or Rocky’s system tray menu.'
+  if(!toggle)$('toggleHelp').textContent='Shortcut unavailable. Use the minimize button, taskbar or Nexora’s system tray menu.'
   if(!toggle||!capture)$('hint').textContent='Some shortcuts are unavailable. Open the keyboard menu for details.'
  })
  let image='',version=0

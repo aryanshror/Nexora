@@ -7,3 +7,11 @@ ui/client.js*
 *.log
 preview.png
 
+
+release-*/
+*.exe
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*

@@ -136,7 +136,7 @@ $('search').oninput=sidebar
 function scroll(){const s=$('scroll');s.scrollTop=s.scrollHeight}
 function message(m){
  const user=m.role==='user',box=el('section',undefined,user?'msg user':'msg')
- const head=el('div',user?'You':'Optimized Rocky Local Assistant','msgHead'),copy=el('button')
+ const head=el('div',user?'You':'Nexora','msgHead'),copy=el('button')
  copy.title='Copy';copy.append(createElement(Copy));copy.onclick=async()=>{await navigator.clipboard.writeText(m.text);notice('Copied to clipboard.')}
  head.append(copy)
  const content=el('div')
@@ -159,7 +159,7 @@ function load(h){
 $('new').onclick=()=>load()
 $('practice').onclick=()=>{if(busy)return;load();draft(cards[1][3])}
 $('modes').onchange=()=>{chat.mode=$('modes').value;notice(modes[chat.mode])}
-$('export').onclick=()=>chat.messages.length?api.exportText(chat.messages.map(m=>'## '+(m.role==='user'?'You':'Optimized Rocky Local Assistant')+'\n\n'+m.text).join('\n\n')):notice('Start a conversation before exporting.')
+$('export').onclick=()=>chat.messages.length?api.exportText(chat.messages.map(m=>'## '+(m.role==='user'?'You':'Nexora')+'\n\n'+m.text).join('\n\n')):notice('Start a conversation before exporting.')
 $('attach').onclick=$('library').onclick=()=>{mobileClose();$('file').click()}
 function chips(){
  $('chips').replaceChildren()

@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: https://huggingface.co https://*.huggingface.co https://*.hf.co; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Optimized Rocky Local Assistant</title><link rel="stylesheet" href="lib/katex.min.css"><link rel="stylesheet" href="style.css">
+<title>Nexora</title><link rel="stylesheet" href="lib/katex.min.css"><link rel="stylesheet" href="style.css">
 <script src="lib/mammoth.js" defer></script><script type="module" src="client.js"></script></head>
 <body>
 <aside>
-<header><img src="logo.png" width="40"><span>Optimized Rocky<small>LOCAL ASSISTANT</small></span></header>
+<header><img src="logo.png" width="40"><span>Nexora<small>AI WORKSPACE</small></span></header>
 <button id="new"><i data-lucide="plus"></i>New chat<kbd>Ctrl N</kbd></button>
 <button id="library"><i data-lucide="files"></i>Documents</button>
 <button id="practice"><i data-lucide="graduation-cap"></i>Practice quiz</button>
@@ -14,7 +14,7 @@
 <input id="search" placeholder="Search history" type="search">
 <section id="history"></section>
 <button id="settings"><i data-lucide="settings"></i>Settings</button>
-<footer>Built by <strong>Optimized Rocky</strong></footer>
+<footer><strong>Nexora</strong> · AI workspace</footer>
 </aside>
 <main>
 <nav>
@@ -62,7 +62,7 @@
 <div id="notice" role="status" hidden></div>
 <div id="composer">
 <div id="chips"></div>
-<textarea rows="2" id="question" placeholder="Ask Rocky anything..." aria-label="Message"></textarea>
+<textarea rows="2" id="question" placeholder="Ask Nexora anything..." aria-label="Message"></textarea>
 <div class="bar"><button id="attach" title="Attach images or documents"><i data-lucide="paperclip"></i></button>
 <select id="style" aria-label="Response style"><option>Key points</option><option>Balanced</option><option>Concise</option><option>Detailed</option><option>Step by step</option><option>Hints only</option><option>Verify my work</option></select>
 <div class="fill"></div>
@@ -76,7 +76,7 @@
 <dialog id="help">
 <h2>Session controls</h2>
 <strong>Ctrl + Alt + S · Screenshot</strong><p id="shotHelp">Capture the screen under your pointer. Check the preview, then click Analyze. Use Screenshot for a specific window.</p>
-<strong>Ctrl + Alt + R · Minimize / restore</strong><p id="toggleHelp">Minimize with the top-bar button or shortcut. Restore with the shortcut, taskbar, or Rocky’s system tray menu. Minimizing turns off automatic replies. Stop ends listening.</p>
+<strong>Ctrl + Alt + R · Minimize / restore</strong><p id="toggleHelp">Minimize with the top-bar button or shortcut. Restore with the shortcut, taskbar, or Nexora’s system tray menu. Minimizing turns off automatic replies. Stop ends listening.</p>
 <strong>Start · Windows system audio</strong>
 <p>Listen only with permission. Local Whisper transcribes all sounds on your default output, including notifications. Your microphone is separate. Set the language and model under Transcription.</p>
 <p>Auto replies sends transcript segments to the selected provider after pauses and can incur charges. Only use it where AI assistance is allowed.</p>
