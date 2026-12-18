@@ -1,0 +1,10 @@
+const fs=require('fs')
+const copy=(src,out)=>fs.cpSync('node_modules/'+src,'ui/'+out,{recursive:true})
+fs.mkdirSync('ui/lib',{recursive:true})
+for(const name of ['transformers.min.js','ort-wasm-simd-threaded.jsep.mjs','ort-wasm-simd-threaded.jsep.wasm'])copy('@huggingface/transformers/dist/'+name,'lib/'+name)
+for(const name of ['pdf.min.mjs','pdf.worker.min.mjs'])copy('pdfjs-dist/build/'+name,'lib/'+name)
+copy('mammoth/mammoth.browser.min.js','lib/mammoth.js')
+copy('katex/dist/katex.min.css','lib/katex.min.css')
+copy('katex/dist/fonts','lib/fonts')
+require('esbuild').buildSync({entryPoints:['client.js'],bundle:true,external:['./lib/*'],format:'esm',outfile:'ui/client.js',minify:true,legalComments:'external'})
+

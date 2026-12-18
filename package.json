@@ -1,0 +1,56 @@
+{
+  "name": "optimized-rocky-local-assistant",
+  "productName": "Optimized Rocky Local Assistant",
+  "author": "Optimized Rocky",
+  "description": "A Windows study and conversation workspace",
+  "version": "1.2.2",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-ui": "node build.cjs",
+    "start": "node build.cjs && electron .",
+    "build": "node build.cjs && electron-builder --win --x64",
+    "test": "node --test tests.cjs"
+  },
+  "build": {
+    "appId": "com.optimizedrocky.nexora",
+    "compression": "normal",
+    "files": [
+      "ui/**/*",
+      "main.cjs",
+      "window-controls.cjs",      "preload.cjs",
+      "models.cjs"
+    ],
+    "electronDist": "node_modules/electron/dist",
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "artifactName": "Optimized-Rocky-Setup.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "portable": {
+      "artifactName": "Optimized-Rocky-Portable.exe"
+    },
+    "directories": {
+      "output": "release-1.2.2"
+    }
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "dompurify": "^3.5.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "katex": "^0.19.1",
+    "lucide": "^1.94.0",
+    "mammoth": "^1.13.1",
+    "marked": "^18.4.2",
+    "pdfjs-dist": "^5.7.284"
+  }
+}

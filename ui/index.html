@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: https://huggingface.co https://*.huggingface.co https://*.hf.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Optimized Rocky Local Assistant</title><link rel="stylesheet" href="lib/katex.min.css"><link rel="stylesheet" href="style.css">
+<script src="lib/mammoth.js" defer></script><script type="module" src="client.js"></script></head>
+<body>
+<aside>
+<header><img src="logo.png" width="40"><span>Optimized Rocky<small>LOCAL ASSISTANT</small></span></header>
+<button id="new"><i data-lucide="plus"></i>New chat<kbd>Ctrl N</kbd></button>
+<button id="library"><i data-lucide="files"></i>Documents</button>
+<button id="practice"><i data-lucide="graduation-cap"></i>Practice quiz</button>
+<button id="voice"><i data-lucide="audio-lines"></i>Transcription</button>
+<div class="label">RECENT CHATS</div>
+<input id="search" placeholder="Search history" type="search">
+<section id="history"></section>
+<button id="settings"><i data-lucide="settings"></i>Settings</button>
+<footer>Built by <strong>Optimized Rocky</strong></footer>
+</aside>
+<main>
+<nav>
+<button id="menu" title="Toggle sidebar"><i data-lucide="panel-left"></i></button>
+<select id="modes" aria-label="Assistant mode"></select>
+<div class="fill"></div>
+<button id="model"><span class="dot"></span><span id="provider">Choose model</span></button>
+<button id="export" title="Export conversation"><i data-lucide="download"></i></button>
+<button id="compact" title="Toggle compact window"><i data-lucide="minimize-2"></i></button>
+<button id="minimizeWindow" title="Minimize window (Ctrl + Alt + R)" aria-label="Minimize window"><i data-lucide="minus"></i></button>
+</nav>
+<section id="session">
+ <div class="tools">
+  <button id="listen"><span id="ring"></span><span id="listenText">Start</span></button>
+  <div class="readout"><strong id="liveTitle">System audio</strong><small id="liveState" role="status">Microphone off · Get permission before recording</small></div>
+  <div id="meter" hidden><span></span></div>
+  <div class="fill"></div>
+  <button id="screenshot" title="Choose a window or display"><i data-lucide="scan"></i>Screenshot</button>
+  <button id="keys" title="Shortcuts and session help"><i data-lucide="keyboard"></i></button>
+ </div>
+ <div id="livePanel" hidden>
+  <div class="tools">
+   <label id="autoLabel"><input type="checkbox" id="autoReply"> Auto replies</label>
+   <small id="shareInfo">Only local Whisper listens. Review text before sending.</small>
+  </div>
+  <textarea id="transcript" rows="6" placeholder="Play audio through your Windows output device…" aria-label="System audio transcript"></textarea>
+  <div class="tools">
+   <button id="clearText">Clear</button><button id="copyText">Copy</button>
+   <div class="fill"></div>
+   <button id="reply" class="primary">Analyze transcript</button>
+   <button id="closeLive" hidden>Close</button>
+  </div>
+ </div>
+</section>
+<div id="scroll">
+<div id="home">
+<div class="orb"><img src="logo.png"></div>
+<h1>What are we learning today?</h1>
+<p id="intro">Ask a question, work through a problem or explore your notes.</p>
+<section id="cards"></section>
+</div>
+<article id="thread"></article>
+</div>
+<div id="bottom">
+<div id="notice" role="status" hidden></div>
+<div id="composer">
+<div id="chips"></div>
+<textarea rows="2" id="question" placeholder="Ask Rocky anything..." aria-label="Message"></textarea>
+<div class="bar"><button id="attach" title="Attach images or documents"><i data-lucide="paperclip"></i></button>
+<select id="style" aria-label="Response style"><option>Key points</option><option>Balanced</option><option>Concise</option><option>Detailed</option><option>Step by step</option><option>Hints only</option><option>Verify my work</option></select>
+<div class="fill"></div>
+<button id="mic" title="Dictate into the draft"><i data-lucide="mic"></i></button>
+<button id="send" title="Send"><i data-lucide="arrow-up"></i></button></div>
+</div>
+<div id="hint">Ctrl + Alt + S &nbsp; Screenshot &nbsp; · &nbsp; Ctrl + Alt + R &nbsp; Minimize / restore</div>
+</div>
+</main>
+<input type="file" multiple id="file" hidden accept=".txt,.md,.csv,.pdf,.docx,.png,.jpg,.jpeg,.webp,.js,.py,.java,.cpp,.json">
+<dialog id="help">
+<h2>Session controls</h2>
+<strong>Ctrl + Alt + S · Screenshot</strong><p id="shotHelp">Capture the screen under your pointer. Check the preview, then click Analyze. Use Screenshot for a specific window.</p>
+<strong>Ctrl + Alt + R · Minimize / restore</strong><p id="toggleHelp">Minimize with the top-bar button or shortcut. Restore with the shortcut, taskbar, or Rocky’s system tray menu. Minimizing turns off automatic replies. Stop ends listening.</p>
+<strong>Start · Windows system audio</strong>
+<p>Listen only with permission. Local Whisper transcribes all sounds on your default output, including notifications. Your microphone is separate. Set the language and model under Transcription.</p>
+<p>Auto replies sends transcript segments to the selected provider after pauses and can incur charges. Only use it where AI assistance is allowed.</p>
+<div class="actions"><button id="audioPrefs">Transcription</button><button class="close primary">Done</button></div>
+</dialog>
+<dialog id="shot">
+<h2>Analyze a screenshot</h2>
+<div class="keyrow"><select id="source" aria-label="Window or screen"></select><button id="snap">Capture</button></div>
+<p id="shotInfo" role="status"></p>
+<img id="shotPreview" hidden alt="Screenshot preview">
+<input id="shotPrompt" placeholder="Explain the question and work through the answer." aria-label="Image question">
+<div class="actions"><button class="close">Discard</button><button id="addShot">Attach</button><button class="primary" id="analyzeShot">Analyze</button></div>
+</dialog>
+<dialog id="prefs"><form id="form">
+<h2>Provider &amp; model</h2>
+<label>Answer provider<select id="vendor"></select></label>
+<label id="endpoint">HTTPS base URL<input id="url" placeholder="https://example.com/v1"></label>
+<label for="key" id="keylabel">API key</label>
+<div class="keyrow"><input type="password" id="key" autocomplete="off" spellcheck="false"><button type="button" id="refresh">Load models</button></div>
+<div id="modelstatus" role="status"></div>
+<label id="filterrow" hidden>Find a model<input type="search" id="filter" placeholder="Search by name or ID"></label>
+<label>Answer model<select id="choices"></select></label>
+<label id="manual">Model ID<input id="modelid" spellcheck="false" required></label>
+<label class="inline"><input type="checkbox" id="forget"> Remove saved key for this provider</label>
+<p>Keys are encrypted on this PC. Sending a message shares up to 12 recent messages and current attachments with the selected provider.</p>
+<div class="actions"><button type="button" class="close">Cancel</button><button class="primary">Save settings</button></div>
+</form></dialog>
+<dialog id="speech"><h2>Transcription</h2>
+<label>Speech engine<select id="engine"><option value="whisper-tiny">Local Whisper · Tiny</option><option value="whisper-base">Local Whisper · Base</option><option value="whisper-small">Local Whisper · Small</option><option value="eleven">ElevenLabs · cloud dictation</option></select></label>
+<label>Local language<select id="language"><option value="">English</option><option>Hindi</option><option>Spanish</option><option>French</option><option>German</option></select></label>
+<p id="voiceInfo"></p>
+<label id="elkey">ElevenLabs API key<input type="password" id="eleven" placeholder="Leave blank to keep existing key"></label>
+<label id="removeVoice" class="inline"><input type="checkbox" id="forgetVoice"> Remove ElevenLabs key</label>
+<p>Use Start for Windows audio. It uses local Whisper, defaulting to Base when ElevenLabs is selected. The microphone button is for separate dictation. Only record with permission.</p>
+<div class="actions"><button class="close">Cancel</button><button id="saveVoice" class="primary">Save</button></div>
+</dialog>
+<dialog id="confirm"><h2>Delete this chat?</h2><p id="deleting"></p><div class="actions"><button class="close">Cancel</button><button class="primary" id="delete">Delete chat</button></div></dialog>
+</body></html>
